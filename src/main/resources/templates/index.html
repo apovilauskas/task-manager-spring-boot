@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <main class="page">
+        <h1>Task Manager</h1>
+        <p class="intro">A simple Spring Boot + Thymeleaf to-do list stored in memory.</p>
+
+        <form class="task-form" method="post" action="/tasks">
+            <input type="text" name="description" placeholder="What do you need to do?" required>
+            <button type="submit">Add task</button>
+        </form>
+
+        <div class="empty" th:if="${#lists.isEmpty(tasks)}">
+           No tasks yet. Add one above.
+        </div>
+
+        <ul class="task-list" th:if="${!#lists.isEmpty(tasks)}">
+            <li class="task-item" th:each="task : ${tasks}">
+                <p class="task-text" th:classappend="${task.status} ? ' completed'" th:text="${task.description}">Task text</p>
+                <div class="task-actions">
+                    <form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post">
+                       <button class="secondary" type="submit" th:text="${task.status} ? 'Mark active' : 'Mark done'"> Mark done </button>
+                    </form>
+                    <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post">
+                        <button class="danger" type="submit">Delete</button>
+                    </form>
+                </div>
+            </li>
+        </ul>
+
+    </main>
+</body>
+</html>
